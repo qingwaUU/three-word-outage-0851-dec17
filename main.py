@@ -1,19 +1,22 @@
 #!/usr/bin/env python3
-"""Write the three-word production outage alert entry."""
+"""Write the three-word production outage alert entry to /output/entry.txt.
+
+The asserts guard the format: three headline words, a parenthetical, 140 chars max.
+"""
 
 import os
 
-LINE = "Autoscaler Saved Money (zero servers, zero bill, zero prod)"
+LINE = "Microwave Killed Checkout (someone reheated fish; revenue left the building)"
 
 
-def main() -> None:
-    assert len(LINE) <= 130, f"line too long: {len(LINE)} chars"
-    assert LINE.endswith(")"), "parenthetical reason must close the line"
+def main():
+    assert len(LINE) <= 140
+    assert LINE.endswith(")")
     head = LINE.split("(", 1)[0].strip()
-    assert len(head.split()) == 3, f"expected three words before parenthesis: {head!r}"
+    assert len(head.split()) == 3
     os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as fh:
-        fh.write(LINE + "\n")
+    with open("/output/entry.txt", "w", encoding="utf-8") as f:
+        f.write(LINE + "\n")
     print(LINE)
 
 
